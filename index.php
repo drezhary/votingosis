@@ -1,6 +1,8 @@
 <?php
 $judulHalaman = 'Beranda';
 include_once 'header.php';
+
+
 ?>
 
 <div class="row g-3 mb-3">
@@ -41,18 +43,6 @@ include_once 'header.php';
                     <div class="d-flex align-items-center gap-2 mb-2"><span class="cand-no">2</span><strong>Raka Pratama &amp; Salsabila Nur</strong><span class="ms-auto fw-bold">187 <span class="text-secondary fw-normal">(44,7%)</span></span></div>
                     <div class="progress">
                         <div class="progress-bar lead" style="width:44.7%"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="d-flex align-items-center gap-2 mb-2"><span class="cand-no">1</span><strong>Dimas Aditya &amp; Putri Maharani</strong><span class="ms-auto fw-bold">142 <span class="text-secondary fw-normal">(34,0%)</span></span></div>
-                    <div class="progress">
-                        <div class="progress-bar" style="width:34%"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="d-flex align-items-center gap-2 mb-2"><span class="cand-no">3</span><strong>Fajar Ramadhan &amp; Nabila Azzahra</strong><span class="ms-auto fw-bold">89 <span class="text-secondary fw-normal">(21,3%)</span></span></div>
-                    <div class="progress">
-                        <div class="progress-bar" style="width:21.3%"></div>
                     </div>
                 </div>
             </div>
