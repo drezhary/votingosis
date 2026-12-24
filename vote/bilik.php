@@ -1,4 +1,9 @@
 <?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../app/bootstrap.php';
+
 $judulHalaman = 'Bilik Suara';
 
 // Data contoh. Ganti dengan data dari sesi login dan tabel kandidat.
@@ -9,11 +14,12 @@ $kandidat = [
     ['id' => 3, 'no' => 3, 'ketua' => 'Fajar Ramadhan', 'wakil' => 'Nabila Azzahra', 'kelas' => 'XI TKR B & XI Akuntansi', 'visi' => 'Wadah aspirasi siswa yang didengar dan ditindaklanjuti.', 'misi' => ['Kotak aspirasi digital', 'Tindak lanjut tiap bulan', 'Kolaborasi dengan guru']],
 ];
 
-include_once '_header.php';
+require BASE_PATH . '/app/views/layouts/vote_header.php';
 ?>
 
 <main class="flex-grow-1">
     <form method="post" action="proses.php" id="formSuara" class="vote-wrap px-3 pt-4">
+        <?= csrf_field() ?>
 
         <h1 class="h4 fw-bold mb-1">Pilih satu pasangan calon</h1>
         <p class="text-secondary mb-4">Baca profil tiap kandidat, lalu ketuk kartu untuk memilih. Kamu bisa mengganti pilihan sebelum menekan Kirim suara.</p>
@@ -21,23 +27,23 @@ include_once '_header.php';
         <div class="row g-3 pb-4">
             <?php foreach ($kandidat as $k): ?>
                 <div class="col-md-6 col-lg-4 position-relative">
-                    <input class="cand-input" type="radio" name="kandidat" id="k<?= $k['id'] ?>"
-                        value="<?= $k['id'] ?>" required
-                        data-no="<?= $k['no'] ?>" data-nama="<?= htmlspecialchars($k['ketua'] . ' & ' . $k['wakil']) ?>">
-                    <label class="cand-card" for="k<?= $k['id'] ?>">
+                    <input class="cand-input" type="radio" name="kandidat" id="k<?= e($k['id']) ?>"
+                        value="<?= e($k['id']) ?>" required
+                        data-no="<?= e($k['no']) ?>" data-nama="<?= e($k['ketua'] . ' & ' . $k['wakil']) ?>">
+                    <label class="cand-card" for="k<?= e($k['id']) ?>">
                         <div class="cand-photo">
                             <i class="bi bi-person" aria-hidden="true"></i>
-                            <span class="cand-no"><?= $k['no'] ?></span>
+                            <span class="cand-no"><?= e($k['no']) ?></span>
                             <span class="cand-chosen"><i class="bi bi-check-lg"></i>Dipilih</span>
                         </div>
                         <div class="p-3">
-                            <h2 class="h6 fw-bold mb-1"><?= htmlspecialchars($k['ketua']) ?> &amp; <?= htmlspecialchars($k['wakil']) ?></h2>
-                            <div class="text-secondary small mb-3"><?= htmlspecialchars($k['kelas']) ?></div>
-                            <p class="small mb-2"><strong>Visi:</strong> <?= htmlspecialchars($k['visi']) ?></p>
+                            <h2 class="h6 fw-bold mb-1"><?= e($k['ketua']) ?> &amp; <?= e($k['wakil']) ?></h2>
+                            <div class="text-secondary small mb-3"><?= e($k['kelas']) ?></div>
+                            <p class="small mb-2"><strong>Visi:</strong> <?= e($k['visi']) ?></p>
                             <p class="small fw-bold mb-1">Misi</p>
                             <ul class="small mb-0 ps-3">
                                 <?php foreach ($k['misi'] as $m): ?>
-                                    <li><?= htmlspecialchars($m) ?></li>
+                                    <li><?= e($m) ?></li>
                                 <?php endforeach; ?>
                             </ul>
                         </div>
@@ -84,7 +90,7 @@ include_once '_header.php';
     </div>
 </div>
 
-<?php include_once '_footer.php'; ?>
+<?php require BASE_PATH . '/app/views/layouts/vote_footer.php'; ?>
 
 <script>
     const radios = document.querySelectorAll('.cand-input');

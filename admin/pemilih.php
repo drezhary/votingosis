@@ -1,6 +1,12 @@
 <?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../app/bootstrap.php';
+require_admin();
+
 $judulHalaman = 'Pemilih';
-include_once 'header.php';
+require BASE_PATH . '/app/views/layouts/admin_header.php';
 ?>
 
 <div class="panel">
@@ -95,6 +101,7 @@ include_once 'header.php';
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <form method="post">
+                <?= csrf_field() ?>
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label fw-semibold" for="nis">NIS</label>
@@ -135,6 +142,7 @@ include_once 'header.php';
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <form method="post" enctype="multipart/form-data">
+                <?= csrf_field() ?>
                 <div class="modal-body">
                     <label class="form-label fw-semibold" for="fileImpor">File CSV</label>
                     <input id="fileImpor" name="file_impor" type="file" accept=".csv" class="form-control" required>
@@ -166,4 +174,4 @@ include_once 'header.php';
     status.addEventListener('change', saring);
 </script>
 
-<?php include_once 'footer.php'; ?>
+<?php require BASE_PATH . '/app/views/layouts/admin_footer.php'; ?>

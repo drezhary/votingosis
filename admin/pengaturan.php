@@ -1,6 +1,12 @@
 <?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../app/bootstrap.php';
+require_admin();
+
 $judulHalaman = 'Pengaturan';
-include_once 'header.php';
+require BASE_PATH . '/app/views/layouts/admin_header.php';
 ?>
 
 <div class="row g-3">
@@ -10,6 +16,7 @@ include_once 'header.php';
                 <h2>Pemilihan</h2>
             </div>
             <form class="p-3 p-lg-4" method="post">
+                <?= csrf_field() ?>
                 <div class="mb-3">
                     <label class="form-label fw-semibold" for="namaPemilihan">Nama pemilihan</label>
                     <input id="namaPemilihan" name="nama_pemilihan" class="form-control" value="Pemilihan Ketua OSIS 2026/2027">
@@ -36,6 +43,7 @@ include_once 'header.php';
                 <h2>Akun admin</h2>
             </div>
             <form class="p-3 p-lg-4" method="post">
+                <?= csrf_field() ?>
                 <div class="mb-3"><label class="form-label fw-semibold" for="pwLama">Kata sandi lama</label><input id="pwLama" name="pw_lama" type="password" class="form-control" autocomplete="current-password"></div>
                 <div class="mb-3"><label class="form-label fw-semibold" for="pwBaru">Kata sandi baru</label><input id="pwBaru" name="pw_baru" type="password" class="form-control" autocomplete="new-password"></div>
                 <button type="submit" class="btn btn-outline-primary">Ubah kata sandi</button>
@@ -44,4 +52,4 @@ include_once 'header.php';
     </div>
 </div>
 
-<?php include_once 'footer.php'; ?>
+<?php require BASE_PATH . '/app/views/layouts/admin_footer.php'; ?>

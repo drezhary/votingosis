@@ -87,7 +87,7 @@ CREATE TABLE kandidat (
   kelas_wakil   VARCHAR(30)  NULL,
   visi          TEXT         NULL,
   misi          TEXT         NULL,                -- satu misi per baris
-  foto          VARCHAR(255) NULL,                -- nama file di folder uploads/
+  foto          VARCHAR(255) NULL,                -- nama file di folder uploads/kandidat/
   PRIMARY KEY (id),
   UNIQUE KEY uq_kandidat_no_urut (no_urut)
 ) ENGINE=InnoDB;

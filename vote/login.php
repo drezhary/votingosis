@@ -1,8 +1,12 @@
 <?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../app/bootstrap.php';
+
 $judulHalaman = 'Masuk';
-// Isi $error dari proses login (mis. "Token tidak valid atau sudah dipakai.")
-$error = $error ?? null;
-include_once '_header.php';
+$error = flash_get('error');
+require BASE_PATH . '/app/views/layouts/vote_header.php';
 ?>
 
 <main class="flex-grow-1 d-grid place-items-center p-3" style="place-items:center">
@@ -13,11 +17,12 @@ include_once '_header.php';
         <?php if ($error): ?>
             <div class="alert alert-danger d-flex gap-2 align-items-start" role="alert">
                 <i class="bi bi-exclamation-circle mt-1"></i>
-                <div><?= htmlspecialchars($error) ?></div>
+                <div><?= e($error) ?></div>
             </div>
         <?php endif; ?>
 
         <form method="post" autocomplete="off">
+            <?= csrf_field() ?>
             <div class="mb-3">
                 <label class="form-label fw-semibold" for="idPemilih">NIS / NIP / ID Pegawai</label>
                 <input id="idPemilih" name="id_pemilih" class="form-control form-control-lg" inputmode="numeric" required autofocus>
@@ -32,4 +37,4 @@ include_once '_header.php';
     </div>
 </main>
 
-<?php include_once '_footer.php'; ?>
+<?php require BASE_PATH . '/app/views/layouts/vote_footer.php'; ?>

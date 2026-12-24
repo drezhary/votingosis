@@ -1,0 +1,5 @@
+/config/database.php
+/uploads/kandidat/*
+!/uploads/kandidat/.gitkeep
+.DS_Store
+Thumbs.db

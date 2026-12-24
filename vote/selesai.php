@@ -1,7 +1,12 @@
 <?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../app/bootstrap.php';
+
 $judulHalaman = 'Terima kasih';
 $pemilih = ['nama' => 'Ahmad Fauzi', 'jenis' => 'Siswa']; // ganti dengan data sesi
-include_once '_header.php';
+require BASE_PATH . '/app/views/layouts/vote_header.php';
 ?>
 
 <main class="flex-grow-1 d-flex align-items-center justify-content-center p-3">
@@ -15,4 +20,4 @@ include_once '_header.php';
     </div>
 </main>
 
-<?php include_once '_footer.php'; ?>
+<?php require BASE_PATH . '/app/views/layouts/vote_footer.php'; ?>
